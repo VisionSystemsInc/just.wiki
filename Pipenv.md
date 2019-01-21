@@ -60,7 +60,12 @@ Part of the goal of using `pipenv` on a `just` project, is to reinstall the same
       venv:
         labels:
           com.vsi.just.clean_action: delete
-          com.vsi.just.clean_setup: run example nopipenv true # basically do nothing?
+          com.vsi.just.clean_setup: run example nopipenv true
+          # clean_setup need to run the container and mount the volume to
+          # repopulate the volume. In this case nopipenv is an entrypoint
+          # command to not load the entrypoint, and true does nothing. So
+          # basically this is a command to do nothing, just to mount the
+          # empty volume which populates it with files from the image.
     ```
 
 2. Adding a new package. Since pipenv often updates shit we don't want to, you can cut and paste only the pieces of the `Pipfile.lock` you want to update, and then update the hash (same as above). And now you have a good `Pipfile`/`Pipfile.lock` pair.
